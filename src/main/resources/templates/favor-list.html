@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Favors - Wasta</title>
+</head>
+<body>
+<h1>Favors</h1>
+<p>
+    Logged in as <b th:text="${currentUser.name}"></b>
+    - karma: <b th:text="${currentUser.karma}"></b>
+    | <a th:href="@{/favors/new}">Post a favor</a>
+    | <a th:href="@{/logout}">Log out</a>
+</p>
+
+<p th:if="${message}" th:text="${message}" style="color:green"></p>
+<p th:if="${error}" th:text="${error}" style="color:#b00"></p>
+
+<h2>Open favors</h2>
+<p th:if="${#lists.isEmpty(openFavors)}">No open favors right now.</p>
+<table th:unless="${#lists.isEmpty(openFavors)}" border="1" cellpadding="6">
+    <tr><th>Title</th><th>Description</th><th>Reward</th><th>Posted by</th><th></th></tr>
+    <tr th:each="f : ${openFavors}">
+        <td th:text="${f.title}"></td>
+        <td th:text="${f.description}"></td>
+        <td th:text="${f.reward}"></td>
+        <td th:text="${f.poster.name}"></td>
+        <td>
+            <form th:if="${f.poster.id != currentUser.id}"
+                  th:action="@{/favors/{id}/accept(id=${f.id})}" method="post">
+                <button type="submit">Accept</button>
+            </form>
+            <span th:if="${f.poster.id == currentUser.id}">your favor</span>
+        </td>
+    </tr>
+</table>
+
+<h2>Favors I posted</h2>
+<p th:if="${#lists.isEmpty(postedFavors)}">You haven't posted any favors.</p>
+<table th:unless="${#lists.isEmpty(postedFavors)}" border="1" cellpadding="6">
+    <tr><th>Title</th><th>Reward</th><th>Status</th><th>Helper</th><th></th></tr>
+    <tr th:each="f : ${postedFavors}">
+        <td th:text="${f.title}"></td>
+        <td th:text="${f.reward}"></td>
+        <td th:text="${f.status}"></td>
+        <td th:text="${f.helper != null} ? ${f.helper.name} : '-'"></td>
+        <td>
+            <form th:if="${f.status.name() == 'TAKEN'}"
+                  th:action="@{/favors/{id}/complete(id=${f.id})}" method="post" style="display:inline">
+                <button type="submit">Mark as done</button>
+            </form>
+            <form th:if="${f.status.name() != 'TAKEN'}"
+                  th:action="@{/favors/{id}/delete(id=${f.id})}" method="post" style="display:inline">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+
+<h2>Favors I'm helping with</h2>
+<p th:if="${#lists.isEmpty(helpingFavors)}">You haven't accepted any favors.</p>
+<table th:unless="${#lists.isEmpty(helpingFavors)}" border="1" cellpadding="6">
+    <tr><th>Title</th><th>Reward</th><th>Status</th><th>Posted by</th></tr>
+    <tr th:each="f : ${helpingFavors}">
+        <td th:text="${f.title}"></td>
+        <td th:text="${f.reward}"></td>
+        <td th:text="${f.status}"></td>
+        <td th:text="${f.poster.name}"></td>
+    </tr>
+</table>
+</body>
+</html>
