@@ -11,9 +11,11 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final ActivityLogService activityLogService;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, ActivityLogService activityLogService) {
         this.userRepository = userRepository;
+        this.activityLogService = activityLogService;
     }
 
     public String register(String name, String email, String password, String confirmPassword) {
@@ -33,6 +35,7 @@ public class UserService {
 
         User user = new User(name.trim(), email, hashPassword(password));
         userRepository.save(user);
+        activityLogService.log(user, "Registered", user.getKarma());
         return null;
     }
 
