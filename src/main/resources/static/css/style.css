@@ -1,0 +1,142 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f4f8;
+    color: #1d2330;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 16px;
+}
+
+h1 {
+    color: #1f3c88;
+    margin-top: 0;
+}
+
+h2 {
+    color: #1f3c88;
+    margin-top: 32px;
+}
+
+a {
+    color: #1f3c88;
+}
+
+.box {
+    max-width: 320px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card,
+body > form {
+    padding: 24px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #c9ced6;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+button {
+    padding: 8px 16px;
+    background-color: #1f3c88;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #162c66;
+}
+
+.box button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 10px;
+}
+
+form[action$="/delete"] button,
+.danger {
+    background-color: #b42318;
+}
+
+form[action$="/delete"] button:hover,
+.danger:hover {
+    background-color: #8f1c13;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+th,
+td {
+    padding: 10px;
+    border: none;
+    border-bottom: 1px solid #e3e6eb;
+    text-align: left;
+}
+
+th {
+    background-color: #1f3c88;
+    color: white;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.error {
+    background-color: #fde8e8;
+    color: #b42318;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.success {
+    background-color: #e6f6ec;
+    color: #1a7f37;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.field-error {
+    display: block;
+    color: #b42318;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+button + a {
+    margin-left: 12px;
+}
