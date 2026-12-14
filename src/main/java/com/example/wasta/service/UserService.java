@@ -1,5 +1,7 @@
 package com.example.wasta.service;
 
+import com.example.wasta.dto.LoginDto;
+import com.example.wasta.dto.RegisterDto;
 import com.example.wasta.model.Role;
 import com.example.wasta.model.User;
 import com.example.wasta.repository.UserRepository;
@@ -16,35 +18,29 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public String register(String name, String email, String password, String confirmPassword) {
-        if (name.isBlank() || email.isBlank() || password.isBlank()) {
-            return "All fields are required.";
-        }
-        if (password.length() < 6) {
-            return "Password must be at least 6 characters.";
-        }
-        if (!password.equals(confirmPassword)) {
+    public String register(RegisterDto dto) {
+        if (!dto.getPassword().equals(dto.getConfirmPassword())) {
             return "Passwords do not match.";
         }
-        email = email.trim().toLowerCase();
+        String email = dto.getEmail().trim().toLowerCase();
         if (userRepository.existsByEmail(email)) {
             return "An account with this email already exists.";
         }
 
-        User user = new User(name.trim(), email, hashPassword(password));
+        User user = new User(dto.getName().trim(), email, hashPassword(dto.getPassword()));
         userRepository.save(user);
         return null;
     }
 
-    public User login(String email, String password) {
-        User user = userRepository.findByEmail(email.trim().toLowerCase());
+    public User login(LoginDto dto) {
+        User user = userRepository.findByEmail(dto.getEmail().trim().toLowerCase());
         if (user == null) {
             return null;
         }
         if (!user.isActive()) {
             return null;
         }
-        if (!user.getPassword().equals(hashPassword(password))) {
+        if (!user.getPassword().equals(hashPassword(dto.getPassword()))) {
             return null;
         }
         return user;

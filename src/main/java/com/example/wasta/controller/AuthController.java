@@ -1,14 +1,18 @@
 package com.example.wasta.controller;
 
+import com.example.wasta.dto.LoginDto;
+import com.example.wasta.dto.RegisterDto;
 import com.example.wasta.model.Role;
 import com.example.wasta.model.User;
 import com.example.wasta.service.UserService;
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class AuthController {
@@ -32,14 +36,18 @@ public class AuthController {
     }
 
     @GetMapping("/login")
-    public String showLogin() {
+    public String showLogin(Model model) {
+        model.addAttribute("login", new LoginDto());
         return "login";
     }
 
     @PostMapping("/login")
-    public String login(@RequestParam String email, @RequestParam String password,
+    public String login(@Valid @ModelAttribute("login") LoginDto dto, BindingResult result,
                         HttpSession session, Model model) {
-        User user = userService.login(email, password);
+        if (result.hasErrors()) {
+            return "login";
+        }
+        User user = userService.login(dto);
         if (user == null) {
             model.addAttribute("error", "Wrong email or password.");
             return "login";
@@ -49,19 +57,20 @@ public class AuthController {
     }
 
     @GetMapping("/register")
-    public String showRegister() {
+    public String showRegister(Model model) {
+        model.addAttribute("register", new RegisterDto());
         return "register";
     }
 
     @PostMapping("/register")
-    public String register(@RequestParam String name, @RequestParam String email,
-                           @RequestParam String password, @RequestParam String confirmPassword,
+    public String register(@Valid @ModelAttribute("register") RegisterDto dto, BindingResult result,
                            Model model) {
-        String error = userService.register(name, email, password, confirmPassword);
+        if (result.hasErrors()) {
+            return "register";
+        }
+        String error = userService.register(dto);
         if (error != null) {
             model.addAttribute("error", error);
-            model.addAttribute("name", name);
-            model.addAttribute("email", email);
             return "register";
         }
         return "redirect:/login?registered";
