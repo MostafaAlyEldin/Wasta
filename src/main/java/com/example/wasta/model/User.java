@@ -45,7 +45,7 @@ public class User {
         this.email = email;
         this.password = password;
         this.role = Role.STUDENT;
-        this.karma = 5;
+        this.karma = 50;
         this.active = true;
         this.createdAt = LocalDateTime.now();
     }

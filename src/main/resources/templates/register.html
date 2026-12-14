@@ -1,77 +1,39 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Register - Wasta</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f2f4f8;
-        }
-        .box {
-            width: 320px;
-            margin: 60px auto;
-            padding: 30px;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-        }
-        h1 {
-            color: #1f3c88;
-            margin-top: 0;
-        }
-        label {
-            display: block;
-            margin-top: 12px;
-            font-weight: bold;
-        }
-        input {
-            width: 100%;
-            padding: 8px;
-            margin-top: 4px;
-            box-sizing: border-box;
-        }
-        button {
-            width: 100%;
-            margin-top: 20px;
-            padding: 10px;
-            background-color: #1f3c88;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-        .error {
-            background-color: #fde8e8;
-            color: #b42318;
-            padding: 8px;
-        }
-    </style>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 <div class="box">
     <h1>Create account</h1>
-    <p>New students start with 5 karma points</p>
+    <p>New students start with 50 karma points</p>
 
     <p class="error" th:if="${error}" th:text="${error}"></p>
 
-    <form action="/register" method="post">
+    <form th:action="@{/register}" th:object="${register}" method="post">
         <label>Full name</label>
-        <input type="text" name="name" th:value="${name}" required>
+        <input type="text" th:field="*{name}">
+        <span class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
 
         <label>Email</label>
-        <input type="email" name="email" th:value="${email}" required>
+        <input type="email" th:field="*{email}">
+        <span class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
 
         <label>Password</label>
-        <input type="password" name="password" required>
+        <input type="password" th:field="*{password}">
+        <span class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
 
         <label>Confirm password</label>
-        <input type="password" name="confirmPassword" required>
+        <input type="password" th:field="*{confirmPassword}">
+        <span class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
 
         <button type="submit">Register</button>
     </form>
 
-    <p>Already have an account? <a href="/login">Log in</a></p>
+    <p>Already have an account? <a th:href="@{/login}">Log in</a></p>
 </div>
 </body>
 </html>
