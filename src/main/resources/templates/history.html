@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My History - Wasta</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f8;
+        }
+        .box {
+            width: 640px;
+            margin: 60px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #1f3c88;
+            margin-top: 0;
+        }
+        .karma {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        th {
+            background-color: #1f3c88;
+            color: white;
+        }
+        .plus {
+            color: #1a7f37;
+            font-weight: bold;
+        }
+        .minus {
+            color: #b42318;
+            font-weight: bold;
+        }
+        .empty {
+            color: #666666;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>My History</h1>
+    <p th:text="${user.name}">Student name</p>
+    <p class="karma">Karma now: <span th:text="${user.karma}">0</span></p>
+
+    <p class="empty" th:if="${logs.isEmpty()}">No activity yet.</p>
+
+    <table th:unless="${logs.isEmpty()}">
+        <tr>
+            <th>Date</th>
+            <th>Action</th>
+            <th>Points</th>
+        </tr>
+        <tr th:each="entry : ${logs}">
+            <td th:text="${#temporals.format(entry.timestamp, 'dd/MM/yyyy HH:mm')}">01/01/2026 10:00</td>
+            <td th:text="${entry.action}">Action</td>
+            <td>
+                <span class="plus" th:if="${entry.pointsChange > 0}" th:text="'+' + ${entry.pointsChange}">+5</span>
+                <span class="minus" th:if="${entry.pointsChange < 0}" th:text="${entry.pointsChange}">-5</span>
+                <span th:if="${entry.pointsChange == 0}">-</span>
+            </td>
+        </tr>
+    </table>
+
+    <p><a href="/">Back to home</a> | <a href="/logout">Log out</a></p>
+</div>
+</body>
+</html>
