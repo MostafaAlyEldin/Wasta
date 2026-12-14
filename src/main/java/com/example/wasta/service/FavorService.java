@@ -16,10 +16,13 @@ public class FavorService {
 
     private final FavorRepository favorRepository;
     private final UserRepository userRepository;
+    private final ActivityLogService activityLogService;
 
-    public FavorService(FavorRepository favorRepository, UserRepository userRepository) {
+    public FavorService(FavorRepository favorRepository, UserRepository userRepository,
+                        ActivityLogService activityLogService) {
         this.favorRepository = favorRepository;
         this.userRepository = userRepository;
+        this.activityLogService = activityLogService;
     }
 
     @Transactional(readOnly = true)
@@ -43,7 +46,9 @@ public class FavorService {
             throw new IllegalStateException("You don't have enough karma to offer this reward.");
         }
         Favor favor = new Favor(dto.getTitle().trim(), dto.getDescription().trim(), dto.getReward(), poster);
-        return favorRepository.save(favor);
+        favorRepository.save(favor);
+        activityLogService.log(poster, "Posted favor: " + favor.getTitle(), 0);
+        return favor;
     }
 
     public Favor accept(Long favorId, Long helperId) {
@@ -57,7 +62,9 @@ public class FavorService {
         }
         favor.setHelper(helper);
         favor.setStatus(FavorStatus.TAKEN);
-        return favorRepository.save(favor);
+        favorRepository.save(favor);
+        activityLogService.log(helper, "Accepted favor: " + favor.getTitle(), 0);
+        return favor;
     }
 
     public Favor complete(Long favorId, Long userId) {
@@ -80,6 +87,8 @@ public class FavorService {
         helper.setKarma(helper.getKarma() + favor.getReward());
         userRepository.save(poster);
         userRepository.save(helper);
+        activityLogService.log(poster, "Paid for favor: " + favor.getTitle(), -favor.getReward());
+        activityLogService.log(helper, "Earned from favor: " + favor.getTitle(), favor.getReward());
         return favor;
     }
 

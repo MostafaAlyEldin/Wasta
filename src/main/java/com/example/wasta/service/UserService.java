@@ -13,9 +13,11 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final ActivityLogService activityLogService;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, ActivityLogService activityLogService) {
         this.userRepository = userRepository;
+        this.activityLogService = activityLogService;
     }
 
     public String register(RegisterDto dto) {
@@ -29,6 +31,7 @@ public class UserService {
 
         User user = new User(dto.getName().trim(), email, hashPassword(dto.getPassword()));
         userRepository.save(user);
+        activityLogService.log(user, "Registered", user.getKarma());
         return null;
     }
 
