@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Post a favor - Wasta</title>
+</head>
+<body>
+<h1>Post a favor</h1>
+
+<p th:if="${error}" th:text="${error}" style="color:#b00"></p>
+
+<form th:action="@{/favors/new}" th:object="${favor}" method="post">
+    <p>
+        <label>Title<br>
+            <input type="text" th:field="*{title}"></label>
+        <span th:if="${#fields.hasErrors('title')}" th:errors="*{title}" style="color:#b00"></span>
+    </p>
+    <p>
+        <label>Description<br>
+            <textarea th:field="*{description}" rows="4" cols="40"></textarea></label>
+        <span th:if="${#fields.hasErrors('description')}" th:errors="*{description}" style="color:#b00"></span>
+    </p>
+    <p>
+        <label>Reward (1 to 50 karma)<br>
+            <input type="number" th:field="*{reward}" min="1" max="50"></label>
+        <span th:if="${#fields.hasErrors('reward')}" th:errors="*{reward}" style="color:#b00"></span>
+    </p>
+    <button type="submit">Post favor</button>
+    <a th:href="@{/favors}">Cancel</a>
+</form>
+</body>
+</html>
