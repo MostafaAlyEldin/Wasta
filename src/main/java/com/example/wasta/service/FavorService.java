@@ -16,10 +16,13 @@ public class FavorService {
 
     private final FavorRepository favorRepository;
     private final UserRepository userRepository;
+    private final EmailService emailService;
 
-    public FavorService(FavorRepository favorRepository, UserRepository userRepository) {
+    public FavorService(FavorRepository favorRepository, UserRepository userRepository,
+                        EmailService emailService) {
         this.favorRepository = favorRepository;
         this.userRepository = userRepository;
+        this.emailService = emailService;
     }
 
     @Transactional(readOnly = true)
@@ -57,7 +60,13 @@ public class FavorService {
         }
         favor.setHelper(helper);
         favor.setStatus(FavorStatus.TAKEN);
-        return favorRepository.save(favor);
+        Favor saved = favorRepository.save(favor);
+        emailService.sendFavorAccepted(
+                favor.getPoster().getEmail(),
+                favor.getPoster().getName(),
+                favor.getTitle(),
+                helper.getName());
+        return saved;
     }
 
     public Favor complete(Long favorId, Long userId) {
