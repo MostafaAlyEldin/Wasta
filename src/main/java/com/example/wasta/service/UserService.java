@@ -6,6 +6,7 @@ import com.example.wasta.model.Role;
 import com.example.wasta.model.User;
 import com.example.wasta.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.security.MessageDigest;
 import java.util.List;
 
@@ -13,11 +14,14 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final ActivityLogService activityLogService;
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, ActivityLogService activityLogService) {
         this.userRepository = userRepository;
+        this.activityLogService = activityLogService;
     }
 
+    @Transactional
     public String register(RegisterDto dto) {
         if (!dto.getPassword().equals(dto.getConfirmPassword())) {
             return "Passwords do not match.";
@@ -29,6 +33,7 @@ public class UserService {
 
         User user = new User(dto.getName().trim(), email, hashPassword(dto.getPassword()));
         userRepository.save(user);
+        activityLogService.log(user, "Registered", user.getKarma());
         return null;
     }
 
