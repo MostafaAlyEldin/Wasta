@@ -68,14 +68,15 @@ public class FavorService {
         if (favor.getStatus() != FavorStatus.TAKEN) {
             throw new IllegalStateException("This favor has not been accepted yet, or is already done.");
         }
-        favor.setStatus(FavorStatus.DONE);
-        favorRepository.save(favor);
-
         User poster = favor.getPoster();
         User helper = favor.getHelper();
         if (poster.getKarma() < favor.getReward()) {
             throw new IllegalStateException("Not enough karma to complete this favor.");
         }
+
+        favor.setStatus(FavorStatus.DONE);
+        favorRepository.save(favor);
+
         poster.setKarma(poster.getKarma() - favor.getReward());
         helper.setKarma(helper.getKarma() + favor.getReward());
         userRepository.save(poster);
