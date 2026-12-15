@@ -11,6 +11,11 @@ public class LoginDto {
 
     @NotBlank(message = "Password is required.")
     private String password;
+    
+    private boolean rememberMe;
+    
+    public boolean isRememberMe() {return rememberMe ;}
+    public void setRememberMe(boolean rememberMe) {this.rememberMe = rememberMe;}
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }

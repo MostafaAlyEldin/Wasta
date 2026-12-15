@@ -13,7 +13,9 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.web.bind.annotation.CookieValue;
 @Controller
 public class AuthController {
 
@@ -36,14 +38,20 @@ public class AuthController {
     }
 
     @GetMapping("/login")
-    public String showLogin(Model model) {
-        model.addAttribute("login", new LoginDto());
+    public String showLogin(@CookieValue(value = "rememberedEmail", required = false) String rememberedEmail,
+                            Model model) {
+        LoginDto dto = new LoginDto();
+        if (rememberedEmail != null) {
+            dto.setEmail(rememberedEmail);
+            dto.setRememberMe(true);
+        }
+        model.addAttribute("login", dto);
         return "login";
     }
 
     @PostMapping("/login")
     public String login(@Valid @ModelAttribute("login") LoginDto dto, BindingResult result,
-                        HttpSession session, Model model) {
+                        HttpSession session, HttpServletResponse response, Model model) {
         if (result.hasErrors()) {
             return "login";
         }
@@ -53,6 +61,17 @@ public class AuthController {
             return "login";
         }
         session.setAttribute("user", user);
+
+        Cookie cookie = new Cookie("rememberedEmail", dto.getEmail());
+        cookie.setPath("/");
+        cookie.setHttpOnly(true);
+        if (dto.isRememberMe()) {
+            cookie.setMaxAge(7 * 24 * 60 * 60);
+        } else {
+            cookie.setMaxAge(0);
+        }
+        response.addCookie(cookie);
+
         return "redirect:/";
     }
 
