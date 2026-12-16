@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page unavailable - Wasta</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="dashboard">
+
+<main class="box">
+    <p class="section-name">Wasta</p>
+    <h1 th:if="${status == 403}">Access denied</h1>
+    <h1 th:if="${status == 404}">Page unavailable</h1>
+    <h1 th:unless="${status == 403 or status == 404}">Something went wrong</h1>
+    <p>Return home to see the pages available to your account.</p>
+    <a th:href="@{/}">Back home</a>
+</main>
+</body>
+</html>

@@ -140,3 +140,111 @@ tr:last-child td {
 button + a {
     margin-left: 12px;
 }
+
+/* Student and admin pages */
+.dashboard nav, .dashboard .balance {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.dashboard nav {
+    border-bottom: 1px solid #c9ced6;
+    padding-bottom: 18px;
+    margin-bottom: 36px;
+}
+
+.dashboard nav a {
+    text-decoration: none;
+    padding: 5px 0;
+}
+
+.dashboard nav a:hover, .dashboard nav [aria-current] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.dashboard .brand {
+    margin-right: 16px;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: -1px;
+}
+
+.dashboard .logout { margin-left: auto; }
+
+.dashboard .section-name {
+    color: #536280;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.dashboard .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+}
+
+.dashboard .stats strong, .dashboard .balance strong {
+    display: block;
+    font-size: 38px;
+    margin: 8px 0;
+    color: #1f3c88;
+}
+
+.dashboard .balance {
+    justify-content: space-between;
+    background: #1f3c88;
+    color: white;
+}
+
+.dashboard .balance strong { color: white; margin-bottom: 0; }
+.dashboard .action {
+    background: white;
+    border-radius: 5px;
+    padding: 12px 18px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard .next { margin-top: 24px; }
+.dashboard .profile {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+}
+
+.dashboard dt { font-weight: bold; }
+.dashboard dd { margin: 0; }
+.dashboard h1, .dashboard td, .dashboard dd { overflow-wrap: anywhere; }
+.dashboard .table-wrap { overflow-x: auto; padding-bottom: 10px; }
+.dashboard table { min-width: 640px; }
+.dashboard td, .dashboard th { padding: 14px; }
+.dashboard td:first-child { font-weight: bold; }
+.dashboard tbody tr:hover { background: #f8faff; }
+
+.dashboard .badge {
+    display: inline-block;
+    background: #e4edff;
+    color: #1f3c88;
+    border-radius: 5px;
+    padding: 5px 9px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.dashboard .active, .dashboard .DONE { background: #e6f6ec; color: #166639; }
+.dashboard .TAKEN { background: #fff1d2; color: #825211; }
+.dashboard .banned { background: #fde8e8; color: #b42318; }
+
+@media (max-width: 600px) {
+    body.dashboard { margin: 20px auto; }
+    .dashboard nav { gap: 12px; margin-bottom: 24px; font-size: 14px; }
+    .dashboard .brand { flex-basis: 100%; }
+    .dashboard .profile { grid-template-columns: 1fr; gap: 6px; }
+    .dashboard dd { margin-bottom: 12px; }
+}
