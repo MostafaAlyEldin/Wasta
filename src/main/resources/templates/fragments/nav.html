@@ -15,5 +15,14 @@
     </nav>
 </div>
 
+<nav th:fragment="adminNav(active)" aria-label="Admin navigation">
+    <a class="brand" th:href="@{/}">Wasta</a>
+    <a th:href="@{/admin}" th:attr="aria-current=${active == 'overview' ? 'page' : null}">Overview</a>
+    <a th:href="@{/admin/users}" th:attr="aria-current=${active == 'users' ? 'page' : null}">Students</a>
+    <a th:href="@{/admin/favors}" th:attr="aria-current=${active == 'favors' ? 'page' : null}">Favors</a>
+    <a th:href="@{/admin/profile}" th:attr="aria-current=${active == 'profile' ? 'page' : null}">Profile</a>
+    <a class="logout" th:href="@{/logout}">Log out</a>
+</nav>
+
 </body>
 </html>

@@ -42,6 +42,7 @@ public class AdminController {
         if (current.getRole() != Role.ADMIN) {
             return "redirect:/student";
         }
+        session.setAttribute("user", current);
         return null;
     }
 
@@ -72,6 +73,17 @@ public class AdminController {
         model.addAttribute("takenCount", taken);
         model.addAttribute("doneCount", done);
         return "admin-home";
+    }
+
+    @GetMapping("/profile")
+    public String profile(HttpSession session, Model model) {
+        String redirect = checkAdmin(session);
+        if (redirect != null) {
+            return redirect;
+        }
+
+        model.addAttribute("admin", session.getAttribute("user"));
+        return "admin-profile";
     }
 
     @GetMapping("/users")
