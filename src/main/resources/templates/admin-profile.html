@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin profile - Wasta</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="dashboard">
+<nav th:replace="~{fragments/nav :: adminNav('profile')}"></nav>
+
+<main>
+    <p class="section-name">Admin account</p>
+    <h1>My profile</h1>
+    <dl class="card profile">
+        <dt>Name</dt>
+        <dd th:text="${admin.name}"></dd>
+        <dt>Email</dt>
+        <dd th:text="${admin.email}"></dd>
+        <dt>Role</dt>
+        <dd><span class="badge" th:text="${admin.role}"></span></dd>
+        <dt>Joined</dt>
+        <dd th:text="${admin.createdAt != null ? #temporals.format(admin.createdAt, 'dd MMM yyyy') : 'Unknown'}"></dd>
+    </dl>
+    <p class="next"><a th:href="@{/admin}">&larr; Back to overview</a></p>
+</main>
+</body>
+</html>

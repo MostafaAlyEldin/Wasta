@@ -7,13 +7,7 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body class="dashboard">
-<nav>
-    <a class="brand" th:href="@{/}">Wasta</a>
-    <a th:href="@{/admin}" aria-current="page">Overview</a>
-    <a th:href="@{/admin/users}">Students</a>
-    <a th:href="@{/admin/favors}">Favors</a>
-    <a class="logout" th:href="@{/logout}">Log out</a>
-</nav>
+<nav th:replace="~{fragments/nav :: adminNav('overview')}"></nav>
 
 <main>
     <p class="section-name">Administration</p>
