@@ -12,5 +12,5 @@ CCS2304 Advanced Programming Applications project (Spring Boot, Spring MVC, Spri
 - Youssef Tamer - Auth and Users
 - Youssef Abdelmonem - Favors
 - Ahmed Kadry - Karma and History
-- Yehia - Admin and Student pages
+- Yehia Basel - Admin and Student pages
 - Mostafa Aly Eldin - Setup, Database, Report
