@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My profile - Wasta</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="dashboard">
+<nav>
+    <a class="brand" th:href="@{/}">Wasta</a>
+    <a th:href="@{/student}">Home</a>
+    <a th:href="@{/favors}">Favors</a>
+    <a th:href="@{/history}">History</a>
+    <a th:href="@{/student/profile}" aria-current="page">Profile</a>
+    <a class="logout" th:href="@{/logout}">Log out</a>
+</nav>
+
+<main>
+    <p class="section-name">Student account</p>
+    <h1>My profile</h1>
+    <dl class="card profile">
+        <dt>Name</dt>
+        <dd th:text="${student.name}"></dd>
+        <dt>Email</dt>
+        <dd th:text="${student.email}"></dd>
+        <dt>Karma</dt>
+        <dd th:text="${student.karma}"></dd>
+        <dt>Joined</dt>
+        <dd th:text="${student.createdAt != null ? #temporals.format(student.createdAt, 'dd MMM yyyy') : 'Unknown'}"></dd>
+    </dl>
+    <p class="next"><a th:href="@{/student}">&larr; Back to student home</a></p>
+</main>
+</body>
+</html>

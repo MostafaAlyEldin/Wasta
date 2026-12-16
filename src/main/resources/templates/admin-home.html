@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin overview - Wasta</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="dashboard">
+<nav>
+    <a class="brand" th:href="@{/}">Wasta</a>
+    <a th:href="@{/admin}" aria-current="page">Overview</a>
+    <a th:href="@{/admin/users}">Students</a>
+    <a th:href="@{/admin/favors}">Favors</a>
+    <a class="logout" th:href="@{/logout}">Log out</a>
+</nav>
+
+<main>
+    <p class="section-name">Administration</p>
+    <h1>Overview</h1>
+    <div class="stats">
+        <div class="card">
+            Students
+            <strong th:text="${studentCount}"></strong>
+            <a th:href="@{/admin/users}">Manage students &rarr;</a>
+        </div>
+        <div class="card">
+            Total favors
+            <strong th:text="${favorCount}"></strong>
+            <a th:href="@{/admin/favors}">Manage favors &rarr;</a>
+        </div>
+    </div>
+
+    <h2>Favors by status</h2>
+    <div class="stats">
+        <div class="card">
+            <span class="badge OPEN">Open</span>
+            <strong th:text="${openCount}"></strong>
+            Waiting for a helper
+        </div>
+        <div class="card">
+            <span class="badge TAKEN">Taken</span>
+            <strong th:text="${takenCount}"></strong>
+            In progress
+        </div>
+        <div class="card">
+            <span class="badge DONE">Done</span>
+            <strong th:text="${doneCount}"></strong>
+            Completed
+        </div>
+    </div>
+</main>
+</body>
+</html>

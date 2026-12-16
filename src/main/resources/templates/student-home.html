@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student home - Wasta</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="dashboard">
+<nav>
+    <a class="brand" th:href="@{/}">Wasta</a>
+    <a th:href="@{/student}" aria-current="page">Home</a>
+    <a th:href="@{/favors}">Favors</a>
+    <a th:href="@{/history}">History</a>
+    <a th:href="@{/student/profile}">Profile</a>
+    <a class="logout" th:href="@{/logout}">Log out</a>
+</nav>
+
+<main>
+    <p class="section-name">Student home</p>
+    <h1>Welcome, <span th:text="${student.name}"></span></h1>
+
+    <div class="card balance">
+        <div>
+            Karma balance
+            <strong th:text="${student.karma}"></strong>
+        </div>
+        <a class="action" th:href="@{/favors/new}">Post a favor</a>
+    </div>
+
+    <h2>My favors</h2>
+    <div class="stats">
+        <div class="card">
+            Favors I posted
+            <strong th:text="${postedCount}"></strong>
+        </div>
+        <div class="card">
+            Favors I accepted
+            <strong th:text="${helpedCount}"></strong>
+        </div>
+    </div>
+    <p class="next"><a th:href="@{/favors}">Browse all open favors &rarr;</a></p>
+</main>
+</body>
+</html>

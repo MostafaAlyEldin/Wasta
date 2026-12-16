@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage favors - Wasta</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="dashboard">
+<nav>
+    <a class="brand" th:href="@{/}">Wasta</a>
+    <a th:href="@{/admin}">Overview</a>
+    <a th:href="@{/admin/users}">Students</a>
+    <a th:href="@{/admin/favors}" aria-current="page">Favors</a>
+    <a class="logout" th:href="@{/logout}">Log out</a>
+</nav>
+
+<main>
+    <p class="section-name">Administration</p>
+    <h1>All favors</h1>
+    <p th:if="${message}" class="success" role="status" th:text="${message}"></p>
+    <p th:if="${error}" class="error" role="alert" th:text="${error}"></p>
+    <p th:if="${#lists.isEmpty(favors)}" class="card">No favors have been posted yet.</p>
+    <div class="table-wrap" th:unless="${#lists.isEmpty(favors)}">
+        <table aria-label="All favors">
+            <thead>
+            <tr><th>Title</th><th>Posted by</th><th>Helper</th><th>Reward</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="favor : ${favors}">
+                <td th:text="${favor.title}"></td>
+                <td th:text="${favor.poster.name}"></td>
+                <td th:text="${favor.helper != null ? favor.helper.name : 'Unassigned'}"></td>
+                <td th:text="${favor.reward}"></td>
+                <td><span class="badge" th:classappend="${favor.status.name()}" th:text="${favor.status}"></span></td>
+                <td>
+                    <form th:action="@{/admin/favors/{id}/delete(id=${favor.id})}" method="post"
+                          onsubmit="return confirm('Delete this favor permanently?')">
+                        <button type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

@@ -31,6 +31,11 @@ public class FavorService {
     }
 
     @Transactional(readOnly = true)
+    public List<Favor> findAll() {
+        return favorRepository.findAll();
+    }
+
+    @Transactional(readOnly = true)
     public List<Favor> findPostedBy(Long userId) {
         return favorRepository.findByPoster(loadUser(userId));
     }
@@ -102,6 +107,11 @@ public class FavorService {
             throw new IllegalStateException("You can't delete a favor that someone is working on.");
         }
         favorRepository.delete(favor);
+    }
+
+    // AdminController checks the role before calling this method.
+    public void adminDelete(Long id) {
+        favorRepository.delete(loadFavor(id));
     }
 
     private Favor loadFavor(Long id) {
