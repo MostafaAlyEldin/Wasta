@@ -7,6 +7,8 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+<div th:replace="~{fragments/nav :: studentNav('favors')}"></div>
+
 <h1>Favors</h1>
 <p>
     Logged in as <b th:text="${currentUser.name}"></b>
@@ -70,5 +72,7 @@
         <td th:text="${f.poster.name}"></td>
     </tr>
 </table>
+
+<p class="next"><a th:href="@{/student}">&larr; Back to student home</a></p>
 </body>
 </html>

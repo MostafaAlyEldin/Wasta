@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Student navigation bar, shared by the favors and history pages.
+     Use it with: <div th:replace="~{fragments/nav :: studentNav('favors')}"></div> -->
+<div class="dashboard" th:fragment="studentNav(active)">
+    <nav>
+        <a class="brand" th:href="@{/}">Wasta</a>
+        <a th:href="@{/student}" th:attr="aria-current=${active == 'home' ? 'page' : null}">Home</a>
+        <a th:href="@{/favors}" th:attr="aria-current=${active == 'favors' ? 'page' : null}">Favors</a>
+        <a th:href="@{/history}" th:attr="aria-current=${active == 'history' ? 'page' : null}">History</a>
+        <a th:href="@{/student/profile}">Profile</a>
+        <a class="logout" th:href="@{/logout}">Log out</a>
+    </nav>
+</div>
+
+</body>
+</html>
