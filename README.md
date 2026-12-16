@@ -9,8 +9,10 @@ CCS2304 Advanced Programming Applications project (Spring Boot, Spring MVC, Spri
 3. Run `WastaApplication`.
 
 ## Team
-- Youssef Tamer - Auth and Users
-- Youssef Abdelmonem - Favors
-- Ahmed Kadry - Karma and History
-- Yehia Basel - Admin and Student pages
-- Mostafa Aly Eldin - Setup, Database, Report
+| Name | ID | Part |
+|------|----|------|
+| Youssef Tamer | 242004340 | Auth and Users |
+| Youssef Abdelmonem | 242004329 | Favors |
+| Ahmed Kadry | 242004295 | Karma and History |
+| Yehia Basel Zakria | 241006230 | Admin and Student pages, admin profile |
+| Mostafa Aly Eldin | 242000560 | Setup, Database, Navigation bar, Cookie bonus, Email + multithreading bonus (@Async), Merging, Report |
