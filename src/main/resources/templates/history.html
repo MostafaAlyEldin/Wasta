@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My history - Wasta</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<h1>My history</h1>
+<p>
+    Logged in as <b th:text="${user.name}"></b>
+    - karma: <b th:text="${user.karma}"></b>
+    | <a th:href="@{/favors}">Favors</a>
+    | <a th:href="@{/logout}">Log out</a>
+</p>
+
+<p class="card" th:if="${#lists.isEmpty(logs)}">No activity yet.</p>
+
+<table th:unless="${#lists.isEmpty(logs)}">
+    <thead>
+    <tr>
+        <th scope="col">Date and time</th>
+        <th scope="col">Action</th>
+        <th scope="col">Karma change</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="log : ${logs}">
+        <td th:text="${#temporals.format(log.timestamp, 'dd/MM/yyyy HH:mm')}"></td>
+        <td th:text="${log.action}"></td>
+        <td th:text="${log.pointsChange > 0 ? '+' + log.pointsChange : log.pointsChange}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
