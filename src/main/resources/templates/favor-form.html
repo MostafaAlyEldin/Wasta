@@ -7,6 +7,8 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+<div th:replace="~{fragments/nav :: studentNav('favors')}"></div>
+
 <h1>Post a favor</h1>
 
 <p th:if="${error}" th:text="${error}" style="color:#b00"></p>

@@ -248,3 +248,12 @@ button + a {
     .dashboard .profile { grid-template-columns: 1fr; gap: 6px; }
     .dashboard dd { margin-bottom: 12px; }
 }
+
+/* Keep the navigation bar visible at the top while scrolling */
+.dashboard nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding-top: 12px;
+    background-color: #f2f4f8;
+}
